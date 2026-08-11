@@ -1,0 +1,254 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@600;700&display=swap');
+
+:root {
+  --dark: #0d1715;
+  --green: #203c34;
+  --cream: #f4f0e7;
+  --white: #fffdf8;
+  --muted: #68716c;
+  --accent: #d8a85d;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: "DM Sans", sans-serif;
+  color: var(--dark);
+  background: var(--cream);
+  line-height: 1.6;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.hero {
+  min-height: 92vh;
+  color: white;
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, rgba(7,18,15,.88), rgba(7,18,15,.35)),
+    url("https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Fluvicola_albiventer.jpg/1280px-Fluvicola_albiventer.jpg") center/cover;
+}
+
+.nav {
+  width: min(1120px, 92%);
+  margin: auto;
+  padding: 24px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo { font-weight: 700; font-size: 1.05rem; }
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+  font-size: .95rem;
+}
+
+.nav-links a { opacity: .85; transition: .2s; }
+.nav-links a:hover { opacity: 1; color: var(--accent); }
+
+.menu-btn { display: none; }
+
+.hero-content {
+  width: min(1120px, 92%);
+  margin: 15vh auto 0;
+}
+
+.eyebrow {
+  letter-spacing: .2em;
+  font-size: .76rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+
+.eyebrow.dark { color: #7d6541; }
+
+h1, h2 {
+  font-family: "Playfair Display", serif;
+  line-height: 1.05;
+}
+
+h1 { font-size: clamp(4rem, 11vw, 8rem); }
+h1 span { color: #f3ead5; }
+
+.hero-text {
+  max-width: 540px;
+  margin: 26px 0 30px;
+  font-size: 1.08rem;
+  color: #e8eee9;
+}
+
+.button {
+  display: inline-block;
+  background: var(--accent);
+  color: #17120a;
+  padding: 13px 21px;
+  border-radius: 999px;
+  font-weight: 700;
+  transition: transform .2s, filter .2s;
+}
+.button:hover { transform: translateY(-2px); filter: brightness(1.08); }
+
+.section {
+  width: min(1120px, 92%);
+  margin: auto;
+  padding: 95px 0;
+}
+
+.intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: end;
+}
+
+h2 { font-size: clamp(2.3rem, 5vw, 4rem); }
+
+.intro > p {
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.cards {
+  padding-top: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.card {
+  background: var(--white);
+  border-radius: 22px;
+  padding: 30px;
+  box-shadow: 0 12px 40px rgba(26,31,28,.07);
+}
+
+.icon { font-size: 2rem; margin-bottom: 16px; }
+.card h3 { font-size: 1.2rem; margin-bottom: 9px; }
+.card p { color: var(--muted); }
+
+.habitat {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.habitat-image {
+  min-height: 540px;
+  border-radius: 28px;
+  background:
+    linear-gradient(180deg, transparent, rgba(0,0,0,.35)),
+    url("https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=1200&q=85") center/cover;
+}
+
+.habitat-text p { color: var(--muted); margin: 24px 0; }
+.habitat-text ul { list-style: none; display: grid; gap: 12px; font-weight: 500; }
+
+.section-heading { margin-bottom: 35px; }
+.section-heading > p:last-child { color: var(--muted); margin-top: 12px; }
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  grid-template-rows: 280px 280px;
+  gap: 18px;
+}
+
+.photo {
+  border-radius: 24px;
+  background-position: center;
+  background-size: cover;
+  display: flex;
+  align-items: flex-end;
+  padding: 22px;
+  overflow: hidden;
+  position: relative;
+  transition: transform .3s;
+}
+.photo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 45%, rgba(0,0,0,.7));
+}
+.photo span { color: white; z-index: 1; font-weight: 700; }
+.photo:hover { transform: scale(1.015); }
+
+.photo-1 {
+  grid-row: 1 / 3;
+  background-image: url("https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Fluvicola_albiventer.jpg/900px-Fluvicola_albiventer.jpg");
+}
+.photo-2 {
+  background-image: url("https://source.unsplash.com/900x700/?bird,wetland");
+}
+.photo-3 {
+  background-image: url("https://source.unsplash.com/900x700/?white,bird");
+}
+
+.fact { padding-top: 30px; padding-bottom: 110px; }
+
+.fact-box {
+  background: var(--green);
+  color: white;
+  border-radius: 30px;
+  padding: 60px;
+  text-align: center;
+}
+.fact-box span { color: var(--accent); font-size: .75rem; letter-spacing: .18em; font-weight: 700; }
+.fact-box h2 { max-width: 800px; margin: 18px auto; }
+.fact-box p { color: #cad4cf; }
+
+footer {
+  background: var(--dark);
+  color: white;
+  padding: 45px max(4%, calc((100% - 1120px)/2));
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+}
+footer p { color: #9eaaa5; margin-top: 6px; }
+.footer-links { display: flex; gap: 22px; align-items: center; color: #d0d7d3; font-size: .9rem; }
+.footer-links a:hover { color: var(--accent); }
+
+@media (max-width: 760px) {
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 72px;
+    right: 4%;
+    background: #111d1a;
+    padding: 18px;
+    border-radius: 16px;
+    flex-direction: column;
+    gap: 15px;
+    z-index: 5;
+  }
+  .nav-links.open { display: flex; }
+  .menu-btn {
+    display: block;
+    background: transparent;
+    border: 0;
+    color: white;
+    font-size: 1.5rem;
+  }
+  .hero { min-height: 88vh; }
+  .hero-content { margin-top: 13vh; }
+  .intro, .habitat { grid-template-columns: 1fr; gap: 30px; }
+  .cards { grid-template-columns: 1fr; }
+  .habitat-image { min-height: 390px; }
+  .gallery-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: 320px 230px 230px;
+  }
+  .photo-1 { grid-row: auto; }
+  .fact-box { padding: 40px 24px; }
+  footer { flex-direction: column; }
+  .footer-links { flex-wrap: wrap; }
+}
